@@ -1,0 +1,24 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doce Encanto | Funcionários</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="wrap top-inner"><a class="brand">Doce Encanto<span>ÁREA OPERACIONAL</span></a><div class="employee-id"><label for="employeeName">Funcionário</label><input id="employeeName" placeholder="Seu nome"></div></div></header>
+<main class="wrap">
+<section class="intro"><span class="eyebrow">Controle operacional</span><h1>Movimentação de estoque</h1><p>Registre separadamente as entradas e saídas de matérias-primas e produtos finais.</p></section>
+<section class="session-panel" id="sessionPanel" hidden>
+  <div><span class="session-label">Jornada atual</span><strong id="sessionStatus">Entrada registrada</strong><small id="sessionStarted">Aguardando horário...</small></div>
+  <button class="btn btn-logout" id="logoutButton" type="button">Registrar saída e sair</button>
+</section>
+<section class="stats"><div class="stat"><span>Matérias-primas cadastradas</span><strong id="ingredientCount">0</strong></div><div class="stat"><span>Produtos finais cadastrados</span><strong id="productCount">0</strong></div><div class="stat"><span>Movimentações registradas</span><strong id="movementCount">0</strong></div></section>
+<nav class="tabs"><button class="tab active" data-tab="ingredients">🌾 Matérias-primas</button><button class="tab" data-tab="products">🍰 Produtos finais</button><button class="tab" data-tab="history">▤ Histórico</button></nav>
+<section class="tab-panel active" id="tab-ingredients">
+<div class="section-head"><div><h2>Entrada e saída de ingredientes</h2><p>Registre entradas e saídas em embalagens ou na unidade-base do ingrediente. O sistema converte g/kg, ml/L e unidades automaticamente, sem alterar a forma como o saldo é armazenado no banco.</p></div></div>
+<div class="work-grid"><form class="panel movement-form" id="ingredientForm"><h3>Registrar movimentação</h3><input type="hidden" name="kind" value="ingredient"><label>Ingrediente<select name="itemId" id="ingredientSelect" required></select></label><div class="field-row"><label>Tipo<select name="type"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></label><label>Quantidade<input name="qty" type="number" min="0.0001" step="0.0001" inputmode="decimal" required></label></div>
+<label>Unidade da quantidade<select name="unit" id="ingredientUnit" required></select></label><label>Observação<input name="note" placeholder="Ex.: compra, ajuste, perda"></label><button class="btn">Registrar movimentação</button><p class="feedback" id="ingredientFeedback"></p></form>
+<div class="panel"><h3>Saldo de matérias-primas</h3><div id="ingredientBalances" class="balances"></div></div></div>
+</section>
+<section class="tab-panel" id="tab-products">
+<div class="section-head"><div><h2>Entrada e saída de produtos finais</h2><p>Na entrada, informe quantas unidades foram produzidas. O sistema baixa os ingredientes da receita e calcula o custo automaticamente. Na saída, registra venda, retirada ou descarte.</p></div></div>
+<div class="work-grid"><form class="panel movement-form" id="productForm"><h3>Registrar produção ou saída</h3><input type="hidden" name="kind" value="product"><label>Produto final<select name="itemId" id="productSelect" required></select></label><div class="field-row"><label>Tipo<select name="type"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></label><label>Quantidade<input name="qty" type="number" min="1" step="1" required></label></div><label>Observação<input name="note" placeholder="Ex.: produção, venda, descarte"></label><button class="btn">Registrar movimentação</button><p class="feedback" id="productFeedback" aria-live="polite"></p><p class="form-hint">A entrada de produto final representa produção e exige uma receita cadastrada no Admin. O custo será calculado com os preços atuais dos ingredientes e da embalagem.</p></form>
+<div class="panel"><h3>Saldo de produtos finais</h3><div id="productBalances" class="balances"></div></div></div>
+</section>
+<section class="tab-panel" id="tab-history"><div class="section-head"><div><h2>Histórico de movimentações</h2><p>Entradas e saídas de todas as categorias.</p></div><select id="historyFilter"><option value="all">Todas as movimentações</option><option value="ingredient">Somente matérias-primas</option><option value="product">Somente produtos finais</option></select></div><div class="panel table-wrap"><table><thead><tr><th>Data</th><th>Categoria</th><th>Item</th><th>Tipo</th><th>Quantidade</th><th>Funcionário</th><th>Observação</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
+</main><footer><div class="wrap">Doce Encanto · Operação e estoque</div></footer>
+<script src="script.js"></script></body></html>
